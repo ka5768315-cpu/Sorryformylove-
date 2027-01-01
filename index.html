@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: #240c11;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      color: #2c171b;
+    }
+    .screen {
+      display: none;
+      width: 100%;
+      max-width: 390px;
+      background: #f6ede4;
+      border-radius: 22px;
+      padding: 26px 20px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    }
+    .screen.active { display: block; }
+    h2 { color: #48141e; font-size: 24px; margin-bottom: 10px; }
+    p { font-family: Arial, sans-serif; font-size: 14px; line-height: 1.65; color: #4d3237; margin-bottom: 16px; }
+    .envelope {
+      width: 170px; height: 110px; margin: 14px auto 20px;
+      background: #ead9c8; border-radius: 12px; display: flex;
+      align-items: center; justify-content: center; cursor: pointer;
+    }
+    .seal {
+      width: 46px; height: 46px; border-radius: 50%;
+      background: #8e2a3b; color: #fff; display: flex;
+      align-items: center; justify-content: center; font-size: 19px;
+    }
+    .letter-box {
+      text-align: left; background: #fffaf5; border-left: 3px solid #8e2a3b;
+      border-radius: 10px; padding: 14px; font-family: Arial, sans-serif;
+      font-size: 13.5px; line-height: 1.75; margin-bottom: 18px; white-space: pre-line;
+    }
+    .polaroid {
+      background: #fff; padding: 10px 10px 22px; border-radius: 8px;
+      margin: 10px auto 18px; box-shadow: 0 10px 24px rgba(0,0,0,0.16);
+    }
+    .polaroid img {
+      width: 100%; height: 220px; object-fit: cover; border-radius: 5px;
+      display: block; filter: blur(14px); transition: filter 0.5s ease; cursor: pointer;
+    }
+    .polaroid img.clear { filter: none; }
+    .caption { font-style: italic; font-size: 13px; margin-top: 10px; color: #5b3b40; }
+    .btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    button {
+      border: none; border-radius: 999px; padding: 11px 22px;
+      font-family: Arial, sans-serif; font-size: 13.5px; cursor: pointer;
+    }
+    .btn-primary { background: #8e2a3b; color: #fff; }
+    .btn-soft { background: #e4d3c3; color: #3c1c22; }
+    .note-soft { display: none; margin-top: 12px; color: #8e2a3b; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <section class="screen active" id="s1">
+    <p style="font-size:11px; letter-spacing:1.5px; text-transform:uppercase;">A small note</p>
+    <h2>Hey Meri piyari c madam,</h2>
+    <p>I know you're upset. Please take a minute and open this.</p>
+    <div class="envelope" onclick="go('s2')"><div class="seal">❤</div></div>
+    <button class="btn-primary" onclick="go('s2')">Open Note</button>
+  </section>
+
+  <section class="screen" id="s2">
+    <h2>I'm sorry for my beautiful girl</h2>
+    <div class="letter-box">Meri piyari c madam,
+
+I'm sorry for my beautiful girl. If I were there with you right now, I would make it up to you properly and keep you so happy. It was never my intention to hurt you. I have loved you so much, and you mean more to me than my own life.
+
+Sorry.</div>
+    <div class="btns">
+      <button class="btn-primary" onclick="go('s3')">Next →</button>
+      <button class="btn-soft" onclick="showSpace()">Still upset</button>
+    </div>
+    <p class="note-soft" id="spaceNote">That's completely fair. Take your time—I'm right here whenever you're ready.</p>
+  </section>
+
+  <section class="screen" id="s3">
+    <h2>A Little Piece of Us</h2>
+    <p style="margin-bottom:8px;">Tap the photo to clear the blur ↓</p>
+    <div class="polaroid">
+      <img src="IMG_20261218_180315_576.jpg" alt="Memory" onclick="this.classList.toggle('clear')" />
+      <div class="caption">"You mean more to me than my own life."</div>
+    </div>
+    <button class="btn-primary" onclick="go('s4')">Next →</button>
+  </section>
+
+  <section class="screen" id="s4">
+    <h2>My Promise</h2>
+    <p>I never want to be the reason behind your tears. Whenever you're ready, just text or call me.</p>
+    <div class="btns">
+      <button class="btn-primary" onclick="go('s5')">Okay, let's talk</button>
+      <button class="btn-soft" onclick="go('s1')">Open again</button>
+    </div>
+  </section>
+
+  <section class="screen" id="s5">
+    <h2>Sorry ❤️</h2>
+    <p>I love you endlessly, Meri piyari c madam.<br><br>— Khizar</p>
+    <button class="btn-soft" onclick="go('s1')">Replay</button>
+  </section>
+
+  <script>
+    function go(id) {
+      document.querySelectorAll(".screen").forEach(function(s){ s.classList.remove("active"); });
+      document.getElementById(id).classList.add("active");
+    }
+    function showSpace() {
+      document.getElementById("spaceNote").style.display = "block";
+    }
+  </script>
+</body>
+</html>
